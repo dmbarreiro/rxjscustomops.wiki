@@ -7,19 +7,25 @@ debug(level, message)
 Outpus debug messages containing the value passed by the chain at that specific point preceding it with `message`. Messages will only be printed to the console if `level` is equal or greater than our current logging level.
 
 To modify current logging level execute method `setRxJsLoggingLevel` passing desired level.
-The four logging levels defined are TRACE, DEBUG, INFO and ERROR from lower to higher priority. Access them from `RxJsLoggingLevel`.
+The four logging levels defined are TRACE, DEBUG, INFO and ERROR from lower to higher priority. Access them from `RxJsLoggingLevel`. INFO is the default selected logging level.
 
-Example:
+Example usage:
+
 ```
-fromEvent(this.test.nativeElement, 'keyup').pipe(
-      map((event: any) => event.target.value),
-      startWith(''),
-      debug(RxJsLoggingLevel.TRACE, 'debug1'),
-      debounceTime(600),
-      distinctUntilChanged(),
-      switchMap(...),
-      debug(RxJsLoggingLevel.DEBUG, 'debug2'),
-    );
+import { of } from 'rxjs';
+
+import { customOps } from '@dmbarreiro/rxjscustomops';
+
+const testOb = of(1, 2, 3);
+testOb.pipe(
+  customOps.debug(customOps.RxJsLoggingLevel.INFO, 'info')
+).subscribe();
 ```
 
-This will output `debug1: ` followed by the value passed at that point in the chain and `debug2: ` followed by the value.
+Output
+
+```
+info: 1
+info: 2
+info: 3
+```
